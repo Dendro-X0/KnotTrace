@@ -66,7 +66,9 @@
   },
   "overviewTip": {
     "pathTruth": "KnotTrace’s job is path truth — where the break is — not a speed boost.",
-    "dismiss": "Got it"
+    "dismiss": "Got it",
+    "liveWatchLabel": "From live latency watch",
+    "liveWatchOpen": "Open Live watch"
   },
   "probeLanguage": {
     "englishMeasurements": "English measurements"

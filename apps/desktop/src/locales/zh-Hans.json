@@ -66,7 +66,9 @@
   },
   "overviewTip": {
     "pathTruth": "KnotTrace 的工作是路径真相——中断在哪里——不是网络加速。",
-    "dismiss": "知道了"
+    "dismiss": "知道了",
+    "liveWatchLabel": "来自实时延迟观察",
+    "liveWatchOpen": "打开实时观察"
   },
   "probeLanguage": {
     "englishMeasurements": "英文测量原文"

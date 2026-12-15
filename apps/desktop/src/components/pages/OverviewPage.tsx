@@ -13,6 +13,7 @@ import { EgressTimelinePanel } from "@/components/EgressTimelinePanel";
 import { NextStepsPanel } from "@/components/NextStepsPanel";
 import { EnglishProbeNote } from "@/components/EnglishProbeNote";
 import { PathExitJournal } from "@/components/PathExitJournal";
+import { LiveWatchBridgeTip } from "@/components/LiveWatchBridgeTip";
 import { PathTruthTip } from "@/components/PathTruthTip";
 import { QuickIntegrityTeaser } from "@/components/QuickIntegrityTeaser";
 import { QuickPathTeaser } from "@/components/QuickPathTeaser";
@@ -43,8 +44,12 @@ interface OverviewPageProps {
 }
 
 export function OverviewPage({ state }: OverviewPageProps) {
-  const { isQuick } = useUiDensity();
+  const { isQuick, setMode } = useUiDensity();
   const { t } = useLocale();
+  const openLiveWatch = () => {
+    setMode("advanced");
+    state.navigate("network", { section: "network-live" });
+  };
   const grade = state.report?.score.grade;
   const firstDnsSample = state.report?.probe.dns.find((sample) => sample.success);
   const loading = state.bootstrapping && !state.report;
@@ -96,6 +101,7 @@ export function OverviewPage({ state }: OverviewPageProps) {
       {isQuick ? (
         <div className="overview-hero-flow motion-stagger flex w-full min-w-0 flex-col gap-3">
           <PathTruthTip />
+          <LiveWatchBridgeTip onOpenLiveWatch={openLiveWatch} />
           <OverviewScoreHero
             loading={loading}
             grade={grade}
@@ -146,6 +152,7 @@ export function OverviewPage({ state }: OverviewPageProps) {
         </div>
       ) : (
         <>
+          <LiveWatchBridgeTip onOpenLiveWatch={openLiveWatch} />
           <section className="grid gap-3 lg:grid-cols-[minmax(0,1.55fr)_minmax(11rem,0.85fr)]">
             <StatusHero
               loading={loading}

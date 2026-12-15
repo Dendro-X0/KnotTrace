@@ -15,6 +15,7 @@ import {
   type LiveLatencyTick,
   type LiveWatchTipKey,
 } from "@/lib/liveLatencyWatch";
+import { clearLiveWatchBridge, publishLiveWatchBridge } from "@/lib/liveWatchBridge";
 import { cn } from "@/lib/utils";
 
 interface LiveLatencyWatchPanelProps {
@@ -113,6 +114,7 @@ export function LiveLatencyWatchPanel({ checkBusy = false }: LiveLatencyWatchPan
         if (merged.length >= LIVE_WATCH_MAX_SAMPLES) {
           runningRef.current = false;
           setRunning(false);
+          publishLiveWatchBridge(merged);
         }
       } catch (err) {
         if (cancelled) return;
@@ -178,6 +180,7 @@ export function LiveLatencyWatchPanel({ checkBusy = false }: LiveLatencyWatchPan
               size="sm"
               disabled={checkBusy || ticking}
               onClick={() => {
+                clearLiveWatchBridge();
                 setSamples([]);
                 setError(null);
                 setRunning(true);
@@ -187,7 +190,14 @@ export function LiveLatencyWatchPanel({ checkBusy = false }: LiveLatencyWatchPan
               {t("network.liveWatch.start")}
             </Button>
           ) : (
-            <Button size="sm" variant="secondary" onClick={() => setRunning(false)}>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                setRunning(false);
+                publishLiveWatchBridge(samplesRef.current);
+              }}
+            >
               <Pause className="size-3.5" />
               {t("network.liveWatch.stop")}
             </Button>

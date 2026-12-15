@@ -1,26 +1,26 @@
 # Product plan — Share patch v1.11.1
 
 **Date (UTC):** 2026-12-15  
-**Status:** **Releasing** (community-gate green)  
+**Status:** **Tagged** (awaiting GitHub Release assets)  
 **Repo:** KnotTrace (`network`) only  
 **Depends on:** [product-plan-live-latency-watch-2026-12.md](./product-plan-live-latency-watch-2026-12.md)
 
 ```text
 GOAL:     Ship Live latency watch + tryout DX + search discoverability as v1.11.1.
 POSTURE:  Manual TCP/DNS samples · Advanced Network · not ICMP / not speed boost
-DONE:     Live watch · S1–S3 · community-gate
-NEXT:     Commit/tag/push · verify-release-assets after CI
+DONE:     S1–S4 · community-gate · commit/tag/push
+NEXT:     After CI Release: verify-release-assets.sh v1.11.1 · stamp V3
 ```
 
-_Gate note: community-gate green 2026-12-15 (R1 + R4 + H3 + O3)._
+_Gate note: community-gate green 2026-12-15; pushed `efda8f9` + tag `v1.11.1`._
 
 | Order | Band | Status |
 |------:|------|--------|
 | 1 | **S1** CHANGELOG + version + docs stamp | **Done** |
 | 2 | **S2** `apps/desktop/README.md` cd-from-root | **Done** |
 | 3 | **S3** GlobalSearch → Network Live watch (Advanced) | **Done** |
-| 4 | **S4** `community-gate` · commit/tag/push | In progress |
-| 5 | **S5** `verify-release-assets.sh v1.11.1` | After CI Release |
+| 4 | **S4** `community-gate` · commit/tag/push | **Done** (`efda8f9` · `v1.11.1`) |
+| 5 | **S5** `verify-release-assets.sh v1.11.1` | Pending after GitHub Release |
 
 ### Ships in this release
 
@@ -28,4 +28,4 @@ _Gate note: community-gate green 2026-12-15 (R1 + R4 + H3 + O3)._
 - Desktop README tryout path (`cd apps/desktop`)
 - Global search jump to Live watch (switches Advanced + scrolls)
 
-_Last updated: 2026-12-15T02:20:00Z_
+_Last updated: 2026-12-15T02:30:00Z_

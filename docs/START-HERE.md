@@ -73,6 +73,7 @@ Windows: `%LOCALAPPDATA%/KnotTrace/` (legacy `NetworkCompanion/` is still read i
 - [product-plan-share-patch-1-10-1-2026-11.md](./product-plan-share-patch-1-10-1-2026-11.md) — share patch **v1.10.1**
 - [product-plan-share-1-11-0-2026-11.md](./product-plan-share-1-11-0-2026-11.md) — share release **v1.11.0** (hub UI)
 - [product-plan-share-patch-1-11-1-2026-12.md](./product-plan-share-patch-1-11-1-2026-12.md) — share patch **v1.11.1** (live watch)
+- [product-plan-next-eval-loop-2026-12.md](./product-plan-next-eval-loop-2026-12.md) — next charter (Path Truth utility lens)
 - [product-plan-share-patch-1-10-2-2026-11.md](./product-plan-share-patch-1-10-2-2026-11.md) — share patch **v1.10.2**
 - [product-plan-desktop-trust-path-truth-2026-11.md](./product-plan-desktop-trust-path-truth-2026-11.md) — desktop trust (A) + Path Truth sharpen (B) — **complete @ v1.10.1**
 - [product-plan-path-exit-clarity-2026-11.md](./product-plan-path-exit-clarity-2026-11.md) — path/exit clarity (**complete @ v1.10.2**)

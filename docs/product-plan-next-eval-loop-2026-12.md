@@ -32,7 +32,7 @@ If (1) is weak → skip. If (2) is yes → prefer surfacing over new modules.
 | 2 | **E1** Live watch → Overview soft bridge | **Done** | Session tip after Stop/auto-stop (actionable tips only); Open Live watch CTA |
 | 3 | **E2** Signal surfacing polish | **Done** | Bufferbloat SQM copy + Stability/Link “what this suggests”; Wi‑Fi quality issue copy |
 | 4 | **E3** Evidence discoverability | **Done** | GlobalSearch jumps + Path start-here “Also check” related links |
-| 5 | **E4** Share patch v1.11.2 | In progress | Tag installers for E1–E3 |
+| 5 | **E4** Share patch v1.11.2 | **Done** | Tagged `v1.11.2` (`cbecddf`) — verify assets after CI |
 | — | **Skip** New chart clients, ICMP farms, CompanionShell expand | Parked | Fails lens until device L3 or clear user demand |
 
 ## Non-goals

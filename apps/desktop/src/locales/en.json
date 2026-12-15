@@ -75,6 +75,7 @@
   },
   "pathFocus": {
     "startHere": "Start here",
+    "alsoCheck": "Also check",
     "reason": {
       "tunnel": "A tunnel or proxy path is active — begin with Tunnel compare for overhead vs Direct.",
       "upstream": "Upstream pool claim looks impaired — review pool proof before thrashing nodes.",
@@ -90,6 +91,11 @@
       "upstreamPool": "Upstream pool proof",
       "tunnelCompare": "Tunnel compare",
       "egressTimeline": "Egress timeline"
+    },
+    "related": {
+      "stability": "Stability / SQM",
+      "link": "Link / Wi‑Fi",
+      "integrity": "Integrity"
     }
   },
   "connectPage": {
@@ -153,7 +159,7 @@
       "softTitle": "Review measured details first",
       "softSummary": "Hints are weak on this check. Inspect Network details before changing DNS, proxy, or Protect settings.",
       "bufferbloatTitle": "Lag under load (bufferbloat)",
-      "bufferbloatSummary": "Bandwidth is probably fine; latency jumps when something uploads or downloads. Check router SQM/QoS — this is not a raw “slow ISP” problem.",
+      "bufferbloatSummary": "Bandwidth is probably fine; latency jumps when something uploads or downloads. Enable router SQM/QoS (CAKE/fq_codel) — this is queueing, not a raw “slow ISP” problem.",
       "captiveConfirmedTitle": "Complete Wi‑Fi sign-in",
       "captiveConfirmedSummary": "Open a browser, finish the hotspot portal, then re-check. Do not change DNS or proxy until the portal is done.",
       "captiveSuspectedTitle": "Likely hotspot sign-in",
@@ -185,7 +191,7 @@
       "torSocksDownTitle": "Tor client needs attention",
       "torSocksDownSummary": "Tor SOCKS is not reachable. Wait for bootstrap or fix the Tor client — this is not an ISP outage signal.",
       "linkLocalTitle": "Check the local link first",
-      "linkLocalSummary": "The bottleneck looks close to your device or router. Review gateway latency, Wi-Fi vs Ethernet, and physical link quality before blaming the wider internet."
+      "linkLocalSummary": "The bottleneck looks close to your device or router. Review gateway latency, Wi‑Fi signal/noise, and Ethernet vs Wi‑Fi before blaming the wider internet or upgrading plan speed."
     }
   },
   "search": {
@@ -200,7 +206,15 @@
     "connectHint": "Proxy switching and node comparison",
     "protectHint": "Alerts, Do Not Disturb, quiet hours",
     "networkHint": "Environment, probes, live watch, and throughput",
-    "liveWatchHint": "Advanced Network — manual TCP/DNS latency samples"
+    "liveWatchHint": "Advanced Network — manual TCP/DNS latency samples",
+    "stabilityHint": "Advanced Network — bufferbloat and path MTU hints",
+    "linkHint": "Advanced Network — Ethernet / Wi‑Fi link facts",
+    "integrityLabel": "Integrity board",
+    "integrityHint": "Advanced Network — exposure and integrity indicators",
+    "throughputLabel": "Throughput",
+    "throughputHint": "Advanced Network — on-demand throughput sample",
+    "tunnelHint": "Advanced Network Path — tunnel vs Direct compare",
+    "upstreamHint": "Advanced Network Path — upstream pool proof"
   },
   "theme": {
     "label": "Theme",
@@ -239,6 +253,34 @@
       "tipDns": "DNS samples look slow — review DNS Assist or integrity before chasing Mbps.",
       "tipSteady": "Samples look steady here — use a full health check if something still feels off.",
       "summary": "Last samples: gateway {gateway}, internet {internet}, DNS {dns} ({count} ticks)."
+    },
+    "stability": {
+      "title": "Stability probes",
+      "description": "Under-load latency and path MTU hints — not a speed test.",
+      "empty": "Run a health check to measure bufferbloat and path MTU hints.",
+      "bufferbloat": "Bufferbloat",
+      "pathMtu": "Path MTU",
+      "risk": "risk",
+      "unavailable": "Probe unavailable.",
+      "guidance": {
+        "mild": "What this suggests: watch lag during uploads; enable router SQM/QoS if calls worsen — not an ISP plan upgrade.",
+        "moderate": "What this suggests: enable or tune router SQM/QoS (CAKE/fq_codel). Bandwidth is probably fine; queueing is not.",
+        "severe": "What this suggests: fix router queueing (SQM/QoS) before chasing Mbps, VPN nodes, or ISP upgrades.",
+        "mtuRisk": "What this suggests: lower tunnel MSS or use MTU Assist if a VPN/proxy path is active — avoid silent MTU edits."
+      }
+    },
+    "link": {
+      "title": "Link",
+      "emptyTitle": "No link facts yet",
+      "emptyDescription": "Run a health check to read negotiated link speed, duplex, and Wi‑Fi vs Ethernet guidance.",
+      "guidance": {
+        "ethernetCapped": "What this suggests: check cable/switch negotiation for Gigabit — capped Ethernet often looks like “slow internet.”",
+        "halfDuplex": "What this suggests: force auto-negotiation on NIC and switch; half-duplex collapses under load.",
+        "preferEthernet": "What this suggests: use the wired adapter for large transfers and stable latency when Ethernet is already up.",
+        "wifiWeak": "What this suggests: move closer, reduce walls, or switch to Ethernet — RF quality, not plan speed.",
+        "wifiNoise": "What this suggests: try a quieter channel/band or Ethernet; KnotTrace cannot retune the AP.",
+        "wifiRetries": "What this suggests: compare on Ethernet before blaming the wider path — retries often mean local RF congestion."
+      }
     }
   },
   "settings": {

@@ -4,8 +4,9 @@ import { describe, it } from "node:test";
 import { isNetworkSectionId } from "./networkSectionFocus.ts";
 
 describe("isNetworkSectionId", () => {
-  it("accepts live watch and throughput", () => {
+  it("accepts live watch, stability, and throughput", () => {
     assert.equal(isNetworkSectionId("network-live"), true);
+    assert.equal(isNetworkSectionId("network-stability"), true);
     assert.equal(isNetworkSectionId("network-throughput"), true);
   });
 

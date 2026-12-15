@@ -3,6 +3,7 @@ import { listen } from "@tauri-apps/api/event";
 import { useCallback, useEffect, useState } from "react";
 
 import type { NetworkSectionId } from "@/lib/networkSectionFocus";
+import type { PathEvidenceFocusId } from "@/lib/pathEvidenceFocus";
 import { buildProtectReviewNote } from "@/lib/protectReviewPass";
 import { invokeErrorMessage } from "@/lib/utils";
 import type {
@@ -53,6 +54,7 @@ export interface ProtectReviewPassOutcome {
 export function useCompanion() {
   const [page, setPage] = useState<PageId>("overview");
   const [networkSectionFocus, setNetworkSectionFocus] = useState<NetworkSectionId | null>(null);
+  const [pathPanelFocus, setPathPanelFocus] = useState<PathEvidenceFocusId | null>(null);
   const [checking, setChecking] = useState(false);
   const [report, setReport] = useState<HealthReport | null>(null);
   const [checkError, setCheckError] = useState<string | null>(null);
@@ -120,22 +122,34 @@ export function useCompanion() {
   const [bootstrapping, setBootstrapping] = useState(true);
   const [capabilities, setCapabilities] = useState<AppCapabilities | null>(null);
 
-  const navigate = useCallback((next: PageId, options?: { section?: NetworkSectionId }) => {
-    setPage(next);
-    if (next === "network" && options?.section) {
-      setNetworkSectionFocus(options.section);
-    } else {
-      setNetworkSectionFocus(null);
-    }
-    try {
-      sessionStorage.setItem(PAGE_STORAGE_KEY, next);
-    } catch {
-      // Storage may be unavailable.
-    }
-  }, []);
+  const navigate = useCallback(
+    (
+      next: PageId,
+      options?: { section?: NetworkSectionId; pathPanel?: PathEvidenceFocusId },
+    ) => {
+      setPage(next);
+      if (next === "network") {
+        setNetworkSectionFocus(options?.section ?? null);
+        setPathPanelFocus(options?.pathPanel ?? null);
+      } else {
+        setNetworkSectionFocus(null);
+        setPathPanelFocus(null);
+      }
+      try {
+        sessionStorage.setItem(PAGE_STORAGE_KEY, next);
+      } catch {
+        // Storage may be unavailable.
+      }
+    },
+    [],
+  );
 
   const clearNetworkSectionFocus = useCallback(() => {
     setNetworkSectionFocus(null);
+  }, []);
+
+  const clearPathPanelFocus = useCallback(() => {
+    setPathPanelFocus(null);
   }, []);
 
   const refreshHistory = useCallback(async () => {
@@ -1065,6 +1079,8 @@ export function useCompanion() {
     navigate,
     networkSectionFocus,
     clearNetworkSectionFocus,
+    pathPanelFocus,
+    clearPathPanelFocus,
     checking,
     report,
     checkError,

@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Network, Radar } from "lucide-react";
 
 import { EmptyState } from "@/components/EmptyState";
@@ -30,8 +30,10 @@ import { useUiDensity } from "@/hooks/useUiDensity";
 import type { CompanionState } from "@/hooks/useCompanion";
 import {
   pathEvidenceFocusFromReport,
+  pathFocusReasonForPanel,
   type PathEvidenceFocusId,
 } from "@/lib/pathEvidenceFocus";
+import { relatedEvidenceLinks } from "@/lib/relatedEvidenceLinks";
 import { pathNeedsAttention } from "@/lib/nextStepPlan";
 import { cn } from "@/lib/utils";
 import { formatTag } from "@/types";
@@ -76,7 +78,20 @@ export function NetworkPage({ state }: NetworkPageProps) {
   const probe = state.report?.probe;
   const score = state.report?.score;
   const loading = state.bootstrapping && !state.report;
-  const pathFocus = pathEvidenceFocusFromReport(state.report);
+  const [forcedPathPanel, setForcedPathPanel] = useState<PathEvidenceFocusId | null>(null);
+  const reportPathFocus = pathEvidenceFocusFromReport(state.report);
+  const pathFocus = forcedPathPanel
+    ? {
+        id: forcedPathPanel,
+        reasonKey: pathFocusReasonForPanel(forcedPathPanel),
+      }
+    : reportPathFocus;
+  const relatedLinks = relatedEvidenceLinks({
+    pathFocusId: pathFocus.id,
+    bufferbloatGrade: state.report?.stability?.bufferbloat?.grade,
+    linkIssueKinds: state.report?.link_facts?.issues.map((issue) => issue.kind),
+    integrityLevel: state.report?.integrity?.level,
+  });
 
   useEffect(() => {
     if (isQuick || !state.networkSectionFocus) return;
@@ -87,6 +102,12 @@ export function NetworkPage({ state }: NetworkPageProps) {
     }, 80);
     return () => window.clearTimeout(handle);
   }, [isQuick, state.networkSectionFocus, state.clearNetworkSectionFocus]);
+
+  useEffect(() => {
+    if (isQuick || !state.pathPanelFocus) return;
+    setForcedPathPanel(state.pathPanelFocus);
+    state.clearPathPanelFocus();
+  }, [isQuick, state.pathPanelFocus, state.clearPathPanelFocus]);
 
   const probeCard = (
     <Card className="min-h-0 border-border/70 bg-card/80">
@@ -349,7 +370,9 @@ export function NetworkPage({ state }: NetworkPageProps) {
           <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
             {environmentCard}
             {probeCard}
-            <StabilityProbesPanel stability={state.report?.stability} />
+            <div id="network-stability" className="scroll-mt-14 xl:col-span-2">
+              <StabilityProbesPanel stability={state.report?.stability} />
+            </div>
             <LinkFactsPanel loading={loading} report={state.report?.link_facts} />
             <LocalRepairPanel
               loading={loading}
@@ -386,7 +409,7 @@ export function NetworkPage({ state }: NetworkPageProps) {
             Path
           </h2>
           <Card className="border-border/50 bg-muted/10">
-            <CardContent className="space-y-1 py-3">
+            <CardContent className="space-y-2 py-3">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-xs font-medium tracking-wide uppercase text-muted-foreground">
                   {t("pathFocus.startHere")}
@@ -394,6 +417,31 @@ export function NetworkPage({ state }: NetworkPageProps) {
                 <EnglishProbeNote />
               </div>
               <p className="text-sm leading-relaxed">{t(pathFocus.reasonKey)}</p>
+              {relatedLinks.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <span className="text-muted-foreground text-[0.68rem] font-medium tracking-wide uppercase">
+                    {t("pathFocus.alsoCheck")}
+                  </span>
+                  {relatedLinks.map((link) => (
+                    <button
+                      key={link.id}
+                      type="button"
+                      className={cn(
+                        "hub-nav-item rounded-lg px-2 py-1 text-xs font-medium",
+                        "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                      )}
+                      onClick={() => {
+                        if (link.pathPanel) {
+                          setForcedPathPanel(link.pathPanel);
+                        }
+                        scrollToSection(link.section);
+                      }}
+                    >
+                      {t(link.labelKey)}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
             </CardContent>
           </Card>
           <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">

@@ -129,7 +129,7 @@ fn derive_issues(adapters: &[LinkAdapterFact], active: Option<&LinkAdapterFact>)
                     severity: AlertLevel::Warning,
                     title: "Wi-Fi signal looks weak".to_string(),
                     message: format!(
-                        "Signal is {detail}. Move closer to the AP, reduce interference, or use Ethernet — KnotTrace cannot boost radio power."
+                        "Signal is {detail}. Move closer to the AP, reduce walls/interference, or prefer Ethernet — this is RF quality, not an ISP plan speed problem. KnotTrace cannot boost radio power."
                     ),
                 });
             }
@@ -141,7 +141,7 @@ fn derive_issues(adapters: &[LinkAdapterFact], active: Option<&LinkAdapterFact>)
                     severity: AlertLevel::Info,
                     title: "Wi-Fi noise floor looks elevated".to_string(),
                     message: format!(
-                        "Reported noise floor is {noise} dBm (higher/less-negative is noisier). Interference can cut airtime — indicator only; KnotTrace cannot retune channels."
+                        "Reported noise floor is {noise} dBm (higher/less-negative is noisier). Interference can cut airtime — try a quieter channel/band or Ethernet; KnotTrace cannot retune the AP."
                     ),
                 });
             }
@@ -153,7 +153,7 @@ fn derive_issues(adapters: &[LinkAdapterFact], active: Option<&LinkAdapterFact>)
                     severity: AlertLevel::Info,
                     title: "Wi-Fi TX retries look elevated".to_string(),
                     message: format!(
-                        "Driver reports about {retries} TX retries (often a lifetime counter). Congestion or weak RF can cause this — indicator only."
+                        "Driver reports about {retries} TX retries (often a lifetime counter). Congestion or weak RF can cause this — compare on Ethernet before blaming the wider path."
                     ),
                 });
             }

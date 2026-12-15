@@ -28,17 +28,20 @@ pub fn classify_bufferbloat(idle_ms: f64, loaded_ms: f64) -> BufferbloatProbe {
     let latency_delta_ms = (loaded_ms - idle_ms).max(0.0);
     let grade = bufferbloat_grade(latency_delta_ms);
     let summary = match grade {
-        BufferbloatGrade::None => "Latency stays stable under light load.".to_string(),
+        BufferbloatGrade::None => {
+            "Latency stays stable under light load — not a queueing problem on this sample."
+                .to_string()
+        }
         BufferbloatGrade::Mild => format!(
-            "Latency rises {:.0} ms under load — mild buffer pressure.",
+            "Latency rises {:.0} ms under load — mild buffer pressure. Watch calls during uploads; router SQM/QoS may help if it worsens.",
             latency_delta_ms
         ),
         BufferbloatGrade::Moderate => format!(
-            "Latency rises {:.0} ms under load — likely router bufferbloat.",
+            "Latency rises {:.0} ms under load — likely router bufferbloat, not a raw ISP Mbps shortage. Check router SQM/QoS (CAKE/fq_codel) if calls lag during downloads.",
             latency_delta_ms
         ),
         BufferbloatGrade::Severe => format!(
-            "Latency rises {:.0} ms under load — severe bufferbloat affecting stability.",
+            "Latency rises {:.0} ms under load — severe bufferbloat. Enable or tune router SQM/QoS before chasing plan speed or proxy nodes.",
             latency_delta_ms
         ),
     };
@@ -209,9 +212,16 @@ mod tests {
     fn classifies_bufferbloat_grades() {
         let mild = classify_bufferbloat(20.0, 55.0);
         assert_eq!(mild.grade, BufferbloatGrade::Mild);
+        assert!(mild.summary.contains("SQM"));
+
+        let moderate = classify_bufferbloat(20.0, 100.0);
+        assert_eq!(moderate.grade, BufferbloatGrade::Moderate);
+        assert!(moderate.summary.contains("SQM"));
+        assert!(moderate.summary.to_lowercase().contains("mbps") || moderate.summary.contains("ISP"));
 
         let severe = classify_bufferbloat(25.0, 200.0);
         assert_eq!(severe.grade, BufferbloatGrade::Severe);
+        assert!(severe.summary.contains("SQM"));
     }
 
     #[test]

@@ -75,6 +75,7 @@
   },
   "pathFocus": {
     "startHere": "从这里开始",
+    "alsoCheck": "也可查看",
     "reason": {
       "tunnel": "当前为隧道或代理路径——先看隧道对比（开销 vs 直连）。",
       "upstream": "上游池结论显示受损——先看池证明，再考虑换节点。",
@@ -90,6 +91,11 @@
       "upstreamPool": "上游池证明",
       "tunnelCompare": "隧道对比",
       "egressTimeline": "出口时间线"
+    },
+    "related": {
+      "stability": "稳定性 / SQM",
+      "link": "链路 / Wi‑Fi",
+      "integrity": "完整性"
     }
   },
   "connectPage": {
@@ -153,7 +159,7 @@
       "softTitle": "先查看测量结果",
       "softSummary": "这次检查的线索较弱。在更改 DNS、代理或防护设置前，先查看网络详情。",
       "bufferbloatTitle": "负载下卡顿（缓冲膨胀）",
-      "bufferbloatSummary": "带宽大概够用；上传或下载时延迟会升高。请检查路由器的 SQM/QoS——这不是单纯的“运营商太慢”。",
+      "bufferbloatSummary": "带宽大概够用；上传或下载时延迟会升高。请开启路由器 SQM/QoS（CAKE/fq_codel）——这是排队问题，不是单纯的“运营商太慢”。",
       "captiveConfirmedTitle": "先完成 Wi‑Fi 登录",
       "captiveConfirmedSummary": "打开浏览器完成热点门户登录，然后重新检查。门户完成前不要更改 DNS 或代理。",
       "captiveSuspectedTitle": "可能需要热点登录",
@@ -185,7 +191,7 @@
       "torSocksDownTitle": "Tor 客户端需要处理",
       "torSocksDownSummary": "Tor SOCKS 不可达。等待引导或修复 Tor 客户端——这不是运营商中断信号。",
       "linkLocalTitle": "先检查本机链路",
-      "linkLocalSummary": "瓶颈更接近你的设备或路由器。在归咎更广的互联网前，先查看网关延迟、Wi‑Fi/有线与物理链路质量。"
+      "linkLocalSummary": "瓶颈更接近你的设备或路由器。在归咎更广的互联网或升级套餐前，先查看网关延迟、Wi‑Fi 信号/噪声与有线对比。"
     }
   },
   "search": {
@@ -200,7 +206,15 @@
     "connectHint": "代理切换与节点对比",
     "protectHint": "告警、勿扰与安静时段",
     "networkHint": "环境、探测、实时观察与吞吐",
-    "liveWatchHint": "高级 Network — 手动 TCP/DNS 延迟采样"
+    "liveWatchHint": "高级 Network — 手动 TCP/DNS 延迟采样",
+    "stabilityHint": "高级 Network — 缓冲膨胀与路径 MTU 提示",
+    "linkHint": "高级 Network — 有线 / Wi‑Fi 链路事实",
+    "integrityLabel": "完整性看板",
+    "integrityHint": "高级 Network — 暴露与完整性指标",
+    "throughputLabel": "吞吐",
+    "throughputHint": "高级 Network — 按需吞吐采样",
+    "tunnelHint": "高级 Network 路径 — 隧道与直连对比",
+    "upstreamHint": "高级 Network 路径 — 上游池证明"
   },
   "theme": {
     "label": "主题",
@@ -239,6 +253,34 @@
       "tipDns": "DNS 采样偏慢 — 先看 DNS Assist / 完整性，不要先追 Mbps。",
       "tipSteady": "这段采样看起来平稳 — 若仍感觉异常，再跑一次完整健康检查。",
       "summary": "最近采样：网关 {gateway}，互联网 {internet}，DNS {dns}（{count} 次）。"
+    },
+    "stability": {
+      "title": "稳定性探测",
+      "description": "负载下延迟与路径 MTU 提示 — 不是测速。",
+      "empty": "运行健康检查以测量缓冲膨胀与路径 MTU 提示。",
+      "bufferbloat": "缓冲膨胀",
+      "pathMtu": "路径 MTU",
+      "risk": "风险",
+      "unavailable": "探测不可用。",
+      "guidance": {
+        "mild": "可参考：上传时留意通话卡顿；若加重，开启路由器 SQM/QoS — 不是升级套餐的问题。",
+        "moderate": "可参考：开启或调整路由器 SQM/QoS（CAKE/fq_codel）。带宽多半够用，问题在排队。",
+        "severe": "可参考：先修路由器排队（SQM/QoS），再追 Mbps、VPN 节点或套餐升级。",
+        "mtuRisk": "可参考：若有 VPN/代理路径，降低隧道 MSS 或使用 MTU 协助 — 避免悄悄改 MTU。"
+      }
+    },
+    "link": {
+      "title": "链路",
+      "emptyTitle": "尚无链路事实",
+      "emptyDescription": "运行健康检查以读取协商速率、双工以及 Wi‑Fi 与有线对比指引。",
+      "guidance": {
+        "ethernetCapped": "可参考：检查网线/交换机协商是否到千兆 — 被限速的有线常被误当成“网慢”。",
+        "halfDuplex": "可参考：在网卡与交换机两端开启自动协商；半双工会在负载下塌缩。",
+        "preferEthernet": "可参考：有线已就绪时，大传输与稳定延迟优先用有线适配器。",
+        "wifiWeak": "可参考：靠近 AP、减少遮挡，或改用有线 — 这是射频质量，不是套餐速率。",
+        "wifiNoise": "可参考：换更安静的信道/频段或改用有线；KnotTrace 无法改 AP 信道。",
+        "wifiRetries": "可参考：先在有线上对比，再怪更远的路径 — 重传多半是本地射频拥塞。"
+      }
     }
   },
   "settings": {

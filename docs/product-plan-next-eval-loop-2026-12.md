@@ -1,7 +1,7 @@
 # Product plan — Next eval loop (post v1.11.1)
 
 **Date (UTC):** 2026-12-15  
-**Status:** **Active** — E0–E1 done; next **E2** or **E3**  
+**Status:** **Complete** (E0–E3) — ready for next share patch when desired  
 **Repo:** KnotTrace (`network`) only  
 **Depends on:** [product-plan-share-patch-1-11-1-2026-12.md](./product-plan-share-patch-1-11-1-2026-12.md) · Rust tools eval (session)
 
@@ -10,8 +10,8 @@ GOAL:     Improve KnotTrace by judging new work against Path Truth utility —
           not chart count, client size, or ping-farm depth.
 POSTURE:  Observe-first · synthesis over new probes · no AV / auto-rotate / Mbps claims
 PARKED:   CompanionShell device L3 · Obscur · ICMP multi-host · client expansion
-DONE:     E0 release hygiene · E1 Live watch → Overview soft bridge
-NEXT:     E2 Signal surfacing polish · or E3 discoverability
+DONE:     E0–E3 (release hygiene · live-watch bridge · signal copy · discoverability)
+NEXT:     Optional share patch (v1.11.2) when you want these on a tag
 ```
 
 ## Evaluation lens (binding)
@@ -30,8 +30,8 @@ If (1) is weak → skip. If (2) is yes → prefer surfacing over new modules.
 |------:|------|--------|-----|
 | 1 | **E0** Release hygiene | **Done** | `verify-release-assets.sh v1.11.1` OK · share plan S5 complete |
 | 2 | **E1** Live watch → Overview soft bridge | **Done** | Session tip after Stop/auto-stop (actionable tips only); Open Live watch CTA |
-| 3 | **E2** Signal surfacing polish | Next | Bufferbloat / SQM / Wi‑Fi quality copy where evidence already exists |
-| 4 | **E3** Evidence discoverability | Ready | Search / Path start-here links for underused Advanced panels |
+| 3 | **E2** Signal surfacing polish | **Done** | Bufferbloat SQM copy + Stability/Link “what this suggests”; Wi‑Fi quality issue copy |
+| 4 | **E3** Evidence discoverability | **Done** | GlobalSearch jumps + Path start-here “Also check” related links |
 | — | **Skip** New chart clients, ICMP farms, CompanionShell expand | Parked | Fails lens until device L3 or clear user demand |
 
 ## Non-goals
@@ -46,4 +46,4 @@ If (1) is weak → skip. If (2) is yes → prefer surfacing over new modules.
 - Desktop typecheck  
 - community-gate before next tag  
 
-_Last updated: 2026-12-15T04:10:00Z_
+_Last updated: 2026-12-15T05:50:00Z_

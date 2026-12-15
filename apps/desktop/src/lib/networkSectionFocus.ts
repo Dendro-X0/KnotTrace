@@ -1,6 +1,7 @@
-/** Advanced Network section ids (match NetworkPage section element ids). */
+/** Advanced Network section ids (match NetworkPage section / scroll target ids). */
 export type NetworkSectionId =
   | "network-link"
+  | "network-stability"
   | "network-path"
   | "network-integrity"
   | "network-live"
@@ -8,6 +9,7 @@ export type NetworkSectionId =
 
 const SECTION_IDS: ReadonlySet<string> = new Set([
   "network-link",
+  "network-stability",
   "network-path",
   "network-integrity",
   "network-live",

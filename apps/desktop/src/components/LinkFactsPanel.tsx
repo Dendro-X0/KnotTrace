@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useLocale } from "@/hooks/useLocale";
+import { linkIssueGuidanceKey } from "@/lib/signalSurfacing";
 import type { LinkFactsReport } from "@/types";
 import { formatTag } from "@/types";
 
@@ -29,6 +31,8 @@ function formatSpeed(report: LinkFactsReport) {
 }
 
 export function LinkFactsPanel({ loading, report }: LinkFactsPanelProps) {
+  const { t } = useLocale();
+
   if (loading) {
     return <Skeleton className="h-56 rounded-lg" />;
   }
@@ -37,8 +41,8 @@ export function LinkFactsPanel({ loading, report }: LinkFactsPanelProps) {
     return (
       <EmptyState
         icon={Cable}
-        title="No link facts yet"
-        description="Run a health check to read negotiated link speed, duplex, and Wi‑Fi vs Ethernet guidance."
+        title={t("network.link.emptyTitle")}
+        description={t("network.link.emptyDescription")}
       />
     );
   }
@@ -53,7 +57,7 @@ export function LinkFactsPanel({ loading, report }: LinkFactsPanelProps) {
         <div className="flex flex-wrap items-center gap-2">
           <Cable className="text-muted-foreground size-3.5" aria-hidden />
           <CardTitle className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            Link
+            {t("network.link.title")}
           </CardTitle>
           {active?.kind && (
             <Badge variant="info" className="normal-case">
@@ -128,20 +132,28 @@ export function LinkFactsPanel({ loading, report }: LinkFactsPanelProps) {
             />
             {report.issues.length > 0 && (
               <div className="space-y-2">
-                {report.issues.map((issue) => (
-                  <div
-                    key={`${issue.kind}-${issue.title}`}
-                    className="rounded-lg border border-border/70 bg-muted/20 p-3"
-                  >
-                    <div className="mb-1 flex flex-wrap items-center gap-1">
-                      <Badge variant={issueVariant(issue.severity)}>
-                        {formatTag(issue.severity)}
-                      </Badge>
-                      <span className="text-sm font-medium">{issue.title}</span>
+                {report.issues.map((issue) => {
+                  const guidance = linkIssueGuidanceKey(issue.kind);
+                  return (
+                    <div
+                      key={`${issue.kind}-${issue.title}`}
+                      className="rounded-lg border border-border/70 bg-muted/20 p-3"
+                    >
+                      <div className="mb-1 flex flex-wrap items-center gap-1">
+                        <Badge variant={issueVariant(issue.severity)}>
+                          {formatTag(issue.severity)}
+                        </Badge>
+                        <span className="text-sm font-medium">{issue.title}</span>
+                      </div>
+                      <p className="text-muted-foreground">{issue.message}</p>
+                      {guidance ? (
+                        <p className="text-foreground/85 mt-1.5 text-[0.7rem] font-medium leading-snug">
+                          {t(`network.link.guidance.${guidance}`)}
+                        </p>
+                      ) : null}
                     </div>
-                    <p className="text-muted-foreground">{issue.message}</p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>

@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { useLocale } from "@/hooks/useLocale";
 import { useUiDensity } from "@/hooks/useUiDensity";
 import type { NetworkSectionId } from "@/lib/networkSectionFocus";
+import type { PathEvidenceFocusId } from "@/lib/pathEvidenceFocus";
 import { cn } from "@/lib/utils";
 import type { PageId } from "@/types";
 
@@ -27,7 +28,10 @@ export interface GlobalSearchAction {
   run: () => void;
 }
 
-type NavigateFn = (page: PageId, options?: { section?: NetworkSectionId }) => void;
+type NavigateFn = (
+  page: PageId,
+  options?: { section?: NetworkSectionId; pathPanel?: PathEvidenceFocusId },
+) => void;
 
 interface GlobalSearchProps {
   open: boolean;
@@ -105,6 +109,72 @@ function buildActions(
       run: () => {
         ensureAdvanced();
         onNavigate("network", { section: "network-live" });
+      },
+    },
+    {
+      id: "network-stability",
+      label: t("network.stability.title"),
+      hint: t("search.stabilityHint"),
+      keywords: ["stability", "bufferbloat", "sqm", "qos", "mtu", "稳定性", "缓冲"],
+      icon: Activity,
+      run: () => {
+        ensureAdvanced();
+        onNavigate("network", { section: "network-stability" });
+      },
+    },
+    {
+      id: "network-link",
+      label: t("network.link.title"),
+      hint: t("search.linkHint"),
+      keywords: ["link", "wifi", "ethernet", "signal", "noise", "链路", "无线"],
+      icon: Network,
+      run: () => {
+        ensureAdvanced();
+        onNavigate("network", { section: "network-link" });
+      },
+    },
+    {
+      id: "network-integrity",
+      label: t("search.integrityLabel"),
+      hint: t("search.integrityHint"),
+      keywords: ["integrity", "listeners", "arp", "cert", "完整性"],
+      icon: Shield,
+      run: () => {
+        ensureAdvanced();
+        onNavigate("network", { section: "network-integrity" });
+      },
+    },
+    {
+      id: "network-throughput",
+      label: t("search.throughputLabel"),
+      hint: t("search.throughputHint"),
+      keywords: ["throughput", "bandwidth", "mbps", "upload", "download", "吞吐"],
+      icon: Activity,
+      run: () => {
+        ensureAdvanced();
+        onNavigate("network", { section: "network-throughput" });
+      },
+    },
+    {
+      id: "network-tunnel",
+      label: t("pathFocus.panel.tunnelCompare"),
+      hint: t("search.tunnelHint"),
+      keywords: ["tunnel", "vpn", "tor", "compare", "隧道"],
+      icon: Activity,
+      run: () => {
+        ensureAdvanced();
+        onNavigate("network", { section: "network-path", pathPanel: "tunnel_compare" });
+      },
+    },
+    {
+      id: "network-upstream",
+      label: t("pathFocus.panel.upstreamPool"),
+      hint: t("search.upstreamHint"),
+      keywords: ["upstream", "pool", "nodes", "airport", "上游", "节点池"],
+      icon: Network,
+      run: () => {
+        ensureAdvanced();
+        onNavigate("network", { section: "network-path", pathPanel: "upstream_pool" });
       },
     },
     {

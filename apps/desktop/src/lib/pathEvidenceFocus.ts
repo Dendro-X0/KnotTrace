@@ -78,6 +78,24 @@ export function recommendPathEvidenceFocus(
   return { id: "path_break", reasonKey: REASON.default };
 }
 
+/** Reason copy when search/deep-link forces a Path panel. */
+export function pathFocusReasonForPanel(id: PathEvidenceFocusId): string {
+  switch (id) {
+    case "tunnel_compare":
+      return REASON.tunnel;
+    case "upstream_pool":
+      return REASON.upstream;
+    case "proxy_path":
+      return REASON.proxy;
+    case "egress_timeline":
+      return REASON.egress;
+    case "path_break":
+      return REASON.pathBreak;
+    default:
+      return REASON.default;
+  }
+}
+
 export function pathEvidenceFocusFromReport(report: {
   path_break?: {
     active_path?: string | null;

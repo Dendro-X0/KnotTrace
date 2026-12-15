@@ -197,7 +197,8 @@
     "dnsHint": "Resolver recommendations and restore",
     "connectHint": "Proxy switching and node comparison",
     "protectHint": "Alerts, Do Not Disturb, quiet hours",
-    "networkHint": "Environment, probes, and throughput"
+    "networkHint": "Environment, probes, live watch, and throughput",
+    "liveWatchHint": "Advanced Network — manual TCP/DNS latency samples"
   },
   "theme": {
     "label": "Theme",
@@ -217,6 +218,26 @@
     "label": "Language",
     "group": "Language",
     "help": "UI language. More locales can be added as JSON templates under locales/."
+  },
+  "network": {
+    "liveWatch": {
+      "title": "Live latency watch",
+      "description": "Manual TCP connect and DNS query samples — not ICMP ping.",
+      "start": "Start watch",
+      "stop": "Stop",
+      "watching": "Watching…",
+      "autoStop": "Auto-stops after {max} samples (~2 min).",
+      "empty": "Start a watch to sample gateway, internet, and DNS every ~2 seconds.",
+      "gateway": "Gateway",
+      "internet": "Internet",
+      "dns": "DNS",
+      "nextSteps": "What this suggests",
+      "tipGateway": "Gateway samples spike — check Wi‑Fi or cable locally, then run a full Network check.",
+      "tipInternet": "Internet sample is high while gateway looks calm — upstream or tunnel; open Connect or Path evidence.",
+      "tipDns": "DNS samples look slow — review DNS Assist or integrity before chasing Mbps.",
+      "tipSteady": "Samples look steady here — use a full health check if something still feels off.",
+      "summary": "Last samples: gateway {gateway}, internet {internet}, DNS {dns} ({count} ticks)."
+    }
   },
   "settings": {
     "appearanceTitle": "Appearance",

@@ -8,7 +8,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ### Planned
 
-- (none — hub UI surface shipped in v1.11.0)
+- (none — Live watch share patch targets **v1.11.1**)
+
+## [1.11.1] - 2026-12-15
+
+Share patch — Advanced Network **Live latency watch** (manual TCP/DNS samples), tryout DX, search jump. Still indicators, not AV.
+
+### Added
+
+- **Live latency watch** — Advanced Network Start/Stop panel: gateway · internet · DNS TCP/DNS samples (~2s), sparkline, soft next-step tips; auto-stops after 60 samples ([plan](docs/product-plan-live-latency-watch-2026-12.md))
+- **Global search → Live watch** — opens Network Advanced and scrolls to the live watch section
+
+### Changed
+
+- **Desktop README tryout DX** — document `cd apps/desktop` before `npm install` (no root `package.json`)
+
+### Notes
+
+- Feedback: [issue templates](https://github.com/Dendro-X0/KnotTrace/issues/new/choose)
+- Pre-share: `bash scripts/community-gate.sh` · assets: `bash scripts/verify-release-assets.sh v1.11.1`
+- Still not AV/EDR; samples are TCP connect / DNS query — not ICMP ping or a speed boost
+- Share plan: [product-plan-share-patch-1-11-1-2026-12.md](docs/product-plan-share-patch-1-11-1-2026-12.md)
 
 ## [1.11.0] - 2026-11-07
 
@@ -455,6 +475,7 @@ Community-readiness share tag — reliability gates and honest public entry with
 - **DNS Assist** — reversible DNS resolver improvements on Windows
 - Background health monitor, system tray, and desktop shell (Tauri v2 + React)
 
+[1.11.1]: https://github.com/Dendro-X0/KnotTrace/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/Dendro-X0/KnotTrace/compare/v1.10.2...v1.11.0
 [1.10.2]: https://github.com/Dendro-X0/KnotTrace/compare/v1.10.1...v1.10.2
 [1.10.1]: https://github.com/Dendro-X0/KnotTrace/compare/v1.10.0...v1.10.1

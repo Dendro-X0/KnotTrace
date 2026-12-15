@@ -197,7 +197,8 @@
     "dnsHint": "解析器建议与恢复",
     "connectHint": "代理切换与节点对比",
     "protectHint": "告警、勿扰与安静时段",
-    "networkHint": "环境、探测与吞吐"
+    "networkHint": "环境、探测、实时观察与吞吐",
+    "liveWatchHint": "高级 Network — 手动 TCP/DNS 延迟采样"
   },
   "theme": {
     "label": "主题",
@@ -217,6 +218,26 @@
     "label": "语言",
     "group": "语言",
     "help": "界面语言。可在 locales/ 下以 JSON 模板继续扩展。"
+  },
+  "network": {
+    "liveWatch": {
+      "title": "实时延迟观察",
+      "description": "手动 TCP 连接与 DNS 查询采样 — 不是 ICMP ping。",
+      "start": "开始观察",
+      "stop": "停止",
+      "watching": "观察中…",
+      "autoStop": "约 {max} 个采样后自动停止（约 2 分钟）。",
+      "empty": "开始观察后，约每 2 秒采样网关、互联网与 DNS。",
+      "gateway": "网关",
+      "internet": "互联网",
+      "dns": "DNS",
+      "nextSteps": "可参考的下一步",
+      "tipGateway": "网关采样抖动明显 — 先查本机 Wi‑Fi/网线，再跑一次完整 Network 检查。",
+      "tipInternet": "互联网采样偏高而网关尚稳 — 更像上游或隧道；查看 Connect 或路径证据。",
+      "tipDns": "DNS 采样偏慢 — 先看 DNS Assist / 完整性，不要先追 Mbps。",
+      "tipSteady": "这段采样看起来平稳 — 若仍感觉异常，再跑一次完整健康检查。",
+      "summary": "最近采样：网关 {gateway}，互联网 {internet}，DNS {dns}（{count} 次）。"
+    }
   },
   "settings": {
     "appearanceTitle": "外观",

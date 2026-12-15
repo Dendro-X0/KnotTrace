@@ -1,6 +1,6 @@
 # KnotTrace
 
-**v1.11.0** — Desktop companion for connection health, Path Truth diagnosis, and **local-first, reversible** assists — without fake “speed boosts.”
+**v1.11.1** — Desktop companion for connection health, Path Truth diagnosis, and **local-first, reversible** assists — without fake “speed boosts.”
 
 **Trying it out?** Start here → **[docs/COMMUNITY.md](docs/COMMUNITY.md)** (install, first five minutes, diagnostic export, what it is / is not).
 
@@ -39,6 +39,7 @@ Turn off automation on the **Protect** page.
 - **Quick / Advanced UI** — default Quick; Settings for theme, language (en / zh-Hans), density, and monitor
 - **Path Truth Quick honesty** — ranked next steps; captive/bufferbloat plain copy; tunnel “slower is expected” when local looks OK
 - **Path / exit clarity** — site/geo Quick playbook; path/exit journal; tunnel∩bufferbloat line; Connect diagnosis-only without API; Network Path start-here; tryout one-liner; zh-Hans English-measurement labels
+- **Live latency watch** — Advanced Network manual TCP/DNS samples (gateway · internet · DNS), not ICMP ping
 - **CompanionShell** — thin check + export surface: **desktop preview** (`?companion=1`) and mobile packaging (`cfg(mobile)`); **device proof pending** (not a claimed phone product yet)
 
 ## Quick start

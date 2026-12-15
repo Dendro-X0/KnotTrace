@@ -13,6 +13,8 @@ import {
 
 import { Input } from "@/components/ui/input";
 import { useLocale } from "@/hooks/useLocale";
+import { useUiDensity } from "@/hooks/useUiDensity";
+import type { NetworkSectionId } from "@/lib/networkSectionFocus";
 import { cn } from "@/lib/utils";
 import type { PageId } from "@/types";
 
@@ -25,19 +27,22 @@ export interface GlobalSearchAction {
   run: () => void;
 }
 
+type NavigateFn = (page: PageId, options?: { section?: NetworkSectionId }) => void;
+
 interface GlobalSearchProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onNavigate: (page: PageId) => void;
+  onNavigate: NavigateFn;
   onRunCheck: () => void;
 }
 
 type Translate = (key: string, vars?: Record<string, string | number | null | undefined>) => string;
 
 function buildActions(
-  onNavigate: (page: PageId) => void,
+  onNavigate: NavigateFn,
   onRunCheck: () => void,
   t: Translate,
+  ensureAdvanced: () => void,
 ): GlobalSearchAction[] {
   return [
     {
@@ -79,6 +84,28 @@ function buildActions(
       keywords: ["network", "environment", "probe", "throughput", "网络"],
       icon: Network,
       run: () => onNavigate("network"),
+    },
+    {
+      id: "network-live",
+      label: t("network.liveWatch.title"),
+      hint: t("search.liveWatchHint"),
+      keywords: [
+        "live",
+        "latency",
+        "watch",
+        "rtt",
+        "sparkline",
+        "gateway",
+        "ping",
+        "实时",
+        "延迟",
+        "观察",
+      ],
+      icon: Activity,
+      run: () => {
+        ensureAdvanced();
+        onNavigate("network", { section: "network-live" });
+      },
     },
     {
       id: "settings",
@@ -177,13 +204,17 @@ export function GlobalSearch({
   onRunCheck,
 }: GlobalSearchProps) {
   const { t } = useLocale();
+  const { setMode } = useUiDensity();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const actions = useMemo(
-    () => buildActions(onNavigate, onRunCheck, t),
-    [onNavigate, onRunCheck, t],
+    () =>
+      buildActions(onNavigate, onRunCheck, t, () => {
+        setMode("advanced");
+      }),
+    [onNavigate, onRunCheck, t, setMode],
   );
 
   const filtered = useMemo(() => {

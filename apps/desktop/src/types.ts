@@ -35,6 +35,16 @@ export interface ProbeResult {
   duration_ms: number;
 }
 
+/** One Advanced Network live-watch tick (TCP/DNS samples, not ICMP). */
+export interface LatencyWatchTick {
+  at: string;
+  gateway_ms: number | null;
+  internet_ms: number | null;
+  dns_ms: number | null;
+  duration_ms: number;
+  notes: string[];
+}
+
 export interface EnvironmentSnapshot {
   hostname: string;
   tags: string[];

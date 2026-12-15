@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Network, Radar } from "lucide-react";
 
 import { EmptyState } from "@/components/EmptyState";
@@ -18,6 +18,7 @@ import { PathBreakPanel } from "@/components/PathBreakPanel";
 import { IntegrityBoardPanel } from "@/components/IntegrityBoardPanel";
 import { EgressTimelinePanel } from "@/components/EgressTimelinePanel";
 import { ProxyPathPanel } from "@/components/ProxyPathPanel";
+import { LiveLatencyWatchPanel } from "@/components/LiveLatencyWatchPanel";
 import { ThroughputPanel } from "@/components/ThroughputPanel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -60,6 +61,7 @@ const ADVANCED_SECTIONS = [
   { id: "network-link", label: "Link & local" },
   { id: "network-path", label: "Path" },
   { id: "network-integrity", label: "Integrity" },
+  { id: "network-live", label: "Live watch" },
   { id: "network-throughput", label: "Throughput" },
 ] as const;
 
@@ -75,6 +77,16 @@ export function NetworkPage({ state }: NetworkPageProps) {
   const score = state.report?.score;
   const loading = state.bootstrapping && !state.report;
   const pathFocus = pathEvidenceFocusFromReport(state.report);
+
+  useEffect(() => {
+    if (isQuick || !state.networkSectionFocus) return;
+    const sectionId = state.networkSectionFocus;
+    const handle = window.setTimeout(() => {
+      scrollToSection(sectionId);
+      state.clearNetworkSectionFocus();
+    }, 80);
+    return () => window.clearTimeout(handle);
+  }, [isQuick, state.networkSectionFocus, state.clearNetworkSectionFocus]);
 
   const probeCard = (
     <Card className="min-h-0 border-border/70 bg-card/80">
@@ -486,6 +498,15 @@ export function NetworkPage({ state }: NetworkPageProps) {
               checking={state.checking}
               onRunCheck={() => void state.runCheck()}
             />
+          </div>
+        </section>
+
+        <section id="network-live" className="scroll-mt-14 space-y-2">
+          <h2 className="text-muted-foreground px-0.5 text-[0.68rem] font-semibold tracking-wide uppercase">
+            Live watch
+          </h2>
+          <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+            <LiveLatencyWatchPanel checkBusy={state.checking || state.bootstrapping} />
           </div>
         </section>
 

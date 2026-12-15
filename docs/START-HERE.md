@@ -12,7 +12,7 @@ Product direction: fix what is on the machine (DNS, link, OS caps, MTU) first; t
 | **DNS Assist** | Recommend and apply a faster DNS resolver (Windows, macOS, Linux) |
 | **Connect** | Discover Mihomo/sing-box API and switch proxy nodes (manual / Protect opt-in); diagnosis-only when no controllable API |
 | **Protect** | Trust level, alerts, notifications, opt-in auto-apply, **process↔egress** opt-in |
-| **Network** | Environment, Link (+ Wi‑Fi), Local repair, Local caps (Windows), MTU assist, Path (start-here focus + quiet accordion), Integrity, Egress timeline, Tunnel compare, proxy path + upstream pool, probes, throughput |
+| **Network** | Environment, Link (+ Wi‑Fi), Local repair, Local caps (Windows), MTU assist, Path (start-here focus + quiet accordion), Integrity, **Live latency watch** (manual TCP/DNS samples), Egress timeline, Tunnel compare, proxy path + upstream pool, probes, throughput |
 
 **Default posture:** observe first. The background monitor runs full health checks; manual checks use a faster profile. DNS, Connect, MTU, and local-caps changes stay manual unless you enable Protect auto-apply (DNS/proxy only — **never** MTU or local caps). Proxy path / upstream pool proof is detect-only — it does not switch nodes for you.
 
@@ -21,12 +21,12 @@ Product direction: fix what is on the machine (DNS, link, OS caps, MTU) first; t
 1. Run `npm run tauri dev` (see [development.md](./development.md)) or install a release build (see [release.md](./release.md) / [COMMUNITY.md](./COMMUNITY.md)).
 2. Open **Overview** — wait for the first health check (tray shows status). UI defaults to **Quick** mode; a dismissible tip states the job is **path truth**, not a speed boost.
 3. Read the score and ranked next steps; Path / Integrity teasers plus a compact **path/exit journal**. Partial-site cases name local / DNS / active path / destination; tunnel+bufferbloat can share one combined line.
-4. Switch to **Advanced** for full diagnosis, upstream proof, trends, and benchmarks. On **Network** Advanced: Link / Path / Integrity / Throughput pills; Path opens one **start here** panel with the rest quiet.
+4. Switch to **Advanced** for full diagnosis, upstream proof, trends, and benchmarks. On **Network** Advanced: Link / Path / Integrity / Live watch / Throughput pills; Path opens one **start here** panel with the rest quiet.
 5. Use **DNS** / **Connect** only when you want a reversible change. No controllable proxy API → Connect stays diagnosis-only (no dead Switch). Captive / tunnel honesty steer away from DNS-first / “speed up Tor.” zh-Hans labels remaining English probe narratives.
 
 Community tryouts: prefer [COMMUNITY.md](./COMMUNITY.md). Report problems via [GitHub Issues](https://github.com/Dendro-X0/KnotTrace/issues).
 
-**Charter:** Hub UI share **v1.11.0** — [product-plan-share-1-11-0-2026-11.md](./product-plan-share-1-11-0-2026-11.md). Prior path/exit clarity **complete @ v1.10.2** — [product-plan-path-exit-clarity-2026-11.md](./product-plan-path-exit-clarity-2026-11.md).
+**Charter:** Live watch share patch **v1.11.1** — [product-plan-share-patch-1-11-1-2026-12.md](./product-plan-share-patch-1-11-1-2026-12.md). Prior hub UI **v1.11.0** — [product-plan-share-1-11-0-2026-11.md](./product-plan-share-1-11-0-2026-11.md).
 
 ## Local data
 
@@ -72,6 +72,7 @@ Windows: `%LOCALAPPDATA%/KnotTrace/` (legacy `NetworkCompanion/` is still read i
 - [product-plan-share-patch-1-10-0-2026-11.md](./product-plan-share-patch-1-10-0-2026-11.md) — share release **v1.10.0**
 - [product-plan-share-patch-1-10-1-2026-11.md](./product-plan-share-patch-1-10-1-2026-11.md) — share patch **v1.10.1**
 - [product-plan-share-1-11-0-2026-11.md](./product-plan-share-1-11-0-2026-11.md) — share release **v1.11.0** (hub UI)
+- [product-plan-share-patch-1-11-1-2026-12.md](./product-plan-share-patch-1-11-1-2026-12.md) — share patch **v1.11.1** (live watch)
 - [product-plan-share-patch-1-10-2-2026-11.md](./product-plan-share-patch-1-10-2-2026-11.md) — share patch **v1.10.2**
 - [product-plan-desktop-trust-path-truth-2026-11.md](./product-plan-desktop-trust-path-truth-2026-11.md) — desktop trust (A) + Path Truth sharpen (B) — **complete @ v1.10.1**
 - [product-plan-path-exit-clarity-2026-11.md](./product-plan-path-exit-clarity-2026-11.md) — path/exit clarity (**complete @ v1.10.2**)
@@ -84,6 +85,9 @@ Windows: `%LOCALAPPDATA%/KnotTrace/` (legacy `NetworkCompanion/` is still read i
 - [frontend-spec-probe-language-honesty-2026-11.md](./frontend-spec-probe-language-honesty-2026-11.md) — probe-language honesty (L1)
 - [frontend-spec-empty-failure-ctas-2026-11.md](./frontend-spec-empty-failure-ctas-2026-11.md) — empty/failure one-CTA map (A1)
 - [frontend-spec-network-advanced-nav-2026-11.md](./frontend-spec-network-advanced-nav-2026-11.md) — Advanced Network section nav (A2)
+- [product-plan-live-latency-watch-2026-12.md](./product-plan-live-latency-watch-2026-12.md) — live latency watch (Advanced Network)
+- [frontend-spec-live-latency-watch-2026-12.md](./frontend-spec-live-latency-watch-2026-12.md) — live watch UI
+- [../specs/backend/live-latency-watch-design.md](../specs/backend/live-latency-watch-design.md) — live watch tick API
 - [frontend-spec-next-step-ranking-2026-11.md](./frontend-spec-next-step-ranking-2026-11.md) — next-step ranking (B1)
 - [../specs/backend/next-step-ranking-design.md](../specs/backend/next-step-ranking-design.md) — B1 ranking contract
 - [frontend-spec-captive-bufferbloat-quick-2026-11.md](./frontend-spec-captive-bufferbloat-quick-2026-11.md) — captive + bufferbloat Quick (B2)

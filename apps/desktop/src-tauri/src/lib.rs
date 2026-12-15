@@ -6,6 +6,7 @@ mod benchmark;
 mod connect;
 mod dns_integrity;
 mod local_caps;
+mod latency_watch;
 mod local_repair;
 mod mtu_assist;
 mod monitor;
@@ -209,6 +210,7 @@ pub fn run() {
             throughput::get_throughput_settings,
             throughput::set_throughput_settings,
             throughput::run_throughput_test,
+            latency_watch::run_latency_watch_tick,
             updater::get_app_info,
             updater::check_for_updates,
             updater::install_update,

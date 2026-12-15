@@ -1,6 +1,6 @@
 # KnotTrace for community tryouts
 
-**Current release (tagged):** **v1.11.0** — installers after CI · [CHANGELOG](../CHANGELOG.md) · prior: [v1.10.2](https://github.com/Dendro-X0/KnotTrace/releases/tag/v1.10.2)
+**Current release (in tree):** **v1.11.1** (Live watch) — tag when share-gated · [CHANGELOG](../CHANGELOG.md) · prior tagged: [v1.11.0](https://github.com/Dendro-X0/KnotTrace/releases/tag/v1.11.0)
 **Job:** Path truth — tell whether the break is local, DNS, active path, or destination/policy. Not a speed booster.
 
 This page is the short public entry kit (community-readiness Band **C1**). Maintainer internals stay in [START-HERE.md](./START-HERE.md).
@@ -41,7 +41,7 @@ macOS/Linux: same Releases page — use the `.dmg` / AppImage / `.deb` / `.rpm` 
 1. Click **Run health check** in the header (or press **Ctrl+K**). The UI starts in **Quick** mode (dismissible tip: path truth, not speed boost).  
 2. On **Overview**, read the grade/score, ranked **next steps**, Path / Integrity teasers, and the compact **path/exit journal**. Path may add a tunnel expectation; partial-site failures name a plain layer (local / DNS / active path / destination).  
 3. Theme, language (en / zh-Hans), Quick/Advanced density, and the background monitor live under **Settings**. zh-Hans labels remaining English probe text so mixed UI is not silent.  
-4. Switch to **Advanced** for full Path Truth detail, or open **Network** for link / local repair (Quick) vs section-jumpable Path (start-here + quiet accordion) in Advanced.  
+4. Switch to **Advanced** for full Path Truth detail, or open **Network** for link / local repair (Quick) vs section-jumpable Path / **Live watch** (manual TCP/DNS samples) / Throughput in Advanced.  
 5. Use **DNS** / **Connect** / MTU / local-caps only when you want a reversible change. Without a Mihomo/sing-box API, **Connect** stays diagnosis-only — no dead Switch button.  
 6. If something looks wrong, use **Diagnostic export → Copy JSON** (below) before asking for help.  
 

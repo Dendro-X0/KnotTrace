@@ -1,6 +1,6 @@
 # KnotTrace for community tryouts
 
-**Current release (tagged):** **[v1.11.1](https://github.com/Dendro-X0/KnotTrace/releases/tag/v1.11.1)** — installers published · [CHANGELOG](../CHANGELOG.md) · prior: [v1.11.0](https://github.com/Dendro-X0/KnotTrace/releases/tag/v1.11.0)
+**Current release (in tree):** **v1.11.2** (Path Truth utility eval) — tag when share-gated · [CHANGELOG](../CHANGELOG.md) · prior tagged: [v1.11.1](https://github.com/Dendro-X0/KnotTrace/releases/tag/v1.11.1)
 **Job:** Path truth — tell whether the break is local, DNS, active path, or destination/policy. Not a speed booster.
 
 This page is the short public entry kit (community-readiness Band **C1**). Maintainer internals stay in [START-HERE.md](./START-HERE.md).

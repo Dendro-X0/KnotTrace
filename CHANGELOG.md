@@ -8,7 +8,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ### Planned
 
-- (none — Live watch share patch targets **v1.11.1**)
+- (none — Path Truth utility eval ships in **v1.11.2**)
+
+## [1.11.2] - 2026-12-15
+
+Share patch — Path Truth utility eval (E1–E3): live-watch Overview bridge, bufferbloat/SQM/Wi‑Fi copy, evidence discoverability. Still indicators, not AV.
+
+### Added
+
+- **Live watch → Overview soft bridge (E1)** — after Stop/auto-stop, one session tip for actionable samples + Open Live watch ([plan](docs/product-plan-next-eval-loop-2026-12.md))
+- **Evidence discoverability (E3)** — GlobalSearch jumps to Stability / Link / Integrity / Throughput / Tunnel / Upstream; Path start-here “Also check” related chips
+
+### Changed
+
+- **Signal surfacing polish (E2)** — bufferbloat summaries name SQM/QoS; Stability and Link panels add “What this suggests”; clearer Wi‑Fi quality issue copy
+
+### Notes
+
+- Feedback: [issue templates](https://github.com/Dendro-X0/KnotTrace/issues/new/choose)
+- Pre-share: `bash scripts/community-gate.sh` · assets: `bash scripts/verify-release-assets.sh v1.11.2`
+- Still not AV/EDR; no new probe engines or ping-farm charts
+- Share plan: [product-plan-share-patch-1-11-2-2026-12.md](docs/product-plan-share-patch-1-11-2-2026-12.md)
 
 ## [1.11.1] - 2026-12-15
 
@@ -475,6 +495,7 @@ Community-readiness share tag — reliability gates and honest public entry with
 - **DNS Assist** — reversible DNS resolver improvements on Windows
 - Background health monitor, system tray, and desktop shell (Tauri v2 + React)
 
+[1.11.2]: https://github.com/Dendro-X0/KnotTrace/compare/v1.11.1...v1.11.2
 [1.11.1]: https://github.com/Dendro-X0/KnotTrace/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/Dendro-X0/KnotTrace/compare/v1.10.2...v1.11.0
 [1.10.2]: https://github.com/Dendro-X0/KnotTrace/compare/v1.10.1...v1.10.2
